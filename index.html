@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Time and Stone | Day Spa</title><link rel="stylesheet" href="styles.css"></head><body id="top">    <header>
+      <a class="logo logo-wordmark" href="#top" aria-label="Time and Stone home"><span>Time and Stone</span><small>DAY SPA</small></a>
+      <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false">
+        Menu
+      </button>
+      <nav aria-label="Main navigation"><a href="#story">Our Story</a><a href="#treatments">Treatments</a><a class="btn" href="#visit">Plan a Visit</a></nav>
+    </header>
+    <main class="home">
+<div class="hero motion-hero">
+        <video class="hero-film" muted playsinline loop preload="none" aria-hidden="true"
+          poster="massage.jpg" data-src="relaxing-back-massage.mp4"></video>
+        <div class="hero-content">
+<h1>Time and Stone</h1><p>A moment to slow down. A place to let go.</p><a class="btn" href="#treatments">Explore treatments ↓</a></div></div>
+<section id="story"><small>OUR STORY</small><h2>Time at your own pace</h2><p>At Time and Stone, each session starts with a conversation. Tell us where you hold tension, how much pressure feels right, and whether you’d prefer a little quiet.</p></section>
+<section id="treatments"><small>THE SPA MENU</small><h2>Treatments</h2><div class="grid"><article><img loading="lazy" src="massage-therapy-poster.jpg" alt=""><h3>Massage Therapy</h3><p>Choose gentle, flowing strokes or focused pressure for tight shoulders and a tired back.</p></article><article><img loading="lazy" src="relaxing-back-massage-poster.jpg" alt=""><h3>Back & Neck</h3><p>Give the areas that carry the weight of a long day a little extra attention.</p></article><article><img loading="lazy" src="facial-massage-poster.jpg" alt=""><h3>Facial Massage</h3><p>Slow, light strokes ease tension around the jaw, cheeks and brow.</p></article></div></section>
+<section id="visit"><small>PLAN A VISIT</small><h2>Opening soon</h2><p>Our address, hours and booking details will be available here before we open.</p><a href="#top">Back to top ↑</a></section></main>
+<script src="home-motion.js"></script><script>const menu=document.querySelector('.menu'),nav=document.querySelector('nav');function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}</script></body></html>
