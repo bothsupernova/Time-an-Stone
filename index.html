@@ -17,8 +17,8 @@
 <path d="M35 45Q13 52 2 28Q21 27 35 45Q49 27 68 28Q57 52 35 45ZM18 53Q35 49 52 53"/>
 </g></symbol></defs></svg>
 <header>
-<a class="brand" href="#home"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Time and Stone<small>Thai Spa</small></span></a>
-<nav id="navigation" aria-label="Main"><a href="#home" aria-current="page">Home</a><a href="#services">Services</a><a href="#about">About Us</a><button data-gift>Gift Cards</button><a href="#contact">Contact</a></nav>
+<a class="brand" href="index.html"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Time and Stone<small>Thai Spa</small></span></a>
+<nav id="navigation" aria-label="Main"><a aria-current="page" href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="gift-cards.html">Gift Cards</a><a href="#contact">Contact</a></nav>
 <button class="cta book" data-book>Book Now</button>
 <button id="toggle" aria-controls="navigation" aria-label="Toggle menu" aria-expanded="false"><i></i><i></i></button>
 </header>
@@ -32,15 +32,15 @@
 <section class="intro center" id="about">
 <div class="ornament"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
 <h2>Welcome to Time and Stone</h2>
-<p>Step away from the pace of the day. At our Thai spa, each treatment begins with a conversation about how you feel, where you hold tension, and what would help you settle in.</p>
+<p>Step away from the pace of the day. At our Thai spa, each treatment begins with a conversation about how you feel, where you hold tension, and what would help you settle in.</p><a href="about.html" class="link more">About our spa →</a>
 </section>
 <section id="services" class="pad center">
 <div class="label">Our services</div><h2>Massage &amp; spa treatments</h2>
 <div class="cards">
-<article><img src="thai.jpg" alt="Gentle palm pressure through soft cotton" loading="lazy"><h3>Traditional Thai Massage</h3><p>Rhythmic pressure and assisted stretches, performed in comfortable clothing without oil.</p><button class="link" data-book="0">Details &amp; pricing →</button></article>
-<article><img src="oil.jpg" alt="Botanical massage oil poured into a palm" loading="lazy"><h3>Aromatherapy Massage</h3><p>Long, flowing strokes with fragrant botanical oils for a quiet, unhurried experience.</p><button class="link" data-book="1">Details &amp; pricing →</button></article>
-<article><img src="herbal.jpg" alt="Cotton herbal compresses with fresh lemongrass" loading="lazy"><h3>Thai Herbal Compress</h3><p>Warm bundles of aromatic herbs gently pressed along the body between massage strokes.</p><button class="link" data-book="2">Details &amp; pricing →</button></article>
-</div>
+<article><img src="thai.jpg" alt="Gentle palm pressure through soft cotton" loading="lazy"><h3>Traditional Thai Massage</h3><p>Rhythmic pressure and assisted stretches, performed in comfortable clothing without oil.</p><a class="link" href="services.html#thai">View treatment →</a></article>
+<article><img src="oil.jpg" alt="Botanical massage oil poured into a palm" loading="lazy"><h3>Aromatherapy Massage</h3><p>Long, flowing strokes with fragrant botanical oils for a quiet, unhurried experience.</p><a class="link" href="services.html#aromatherapy">View treatment →</a></article>
+<article><img src="herbal.jpg" alt="Cotton herbal compresses with fresh lemongrass" loading="lazy"><h3>Thai Herbal Compress</h3><p>Warm bundles of aromatic herbs gently pressed along the body between massage strokes.</p><a class="link" href="services.html#compress">View treatment →</a></article>
+</div><a class="cta more" href="services.html">View all services</a>
 </section>
 <section class="split pad">
 <img src="room.jpg" alt="Warm wood and white linen in a garden-facing treatment room" loading="lazy">
@@ -48,11 +48,10 @@
 <details open><summary>Stone &amp; Stillness</summary><p>Warm stones rest briefly against the body before slow oil massage traces the contours of the back and shoulders.</p><button class="link" data-book="3">Explore this ritual →</button></details>
 <details><summary>The Herbal Ritual</summary><p>Gentle Thai stretches lead into a warm herbal compress massage, finishing with quiet time to rest.</p><button class="link" data-book="4">Explore this ritual →</button></details>
 </div></section>
-<section class="center philosophy"><div class="label">Our philosophy</div><h2>Rooted in Thai tradition</h2><p>In Nuad Thai, the practitioner works with the rhythm of the body. A pause between stretches matters as much as the movement itself. We carry that attention into every session, adjusting the pressure and pace as we go.</p></section>
 <section id="reviews" class="center intro" hidden><div class="label">Guest reflections</div><h2>In their words</h2><div></div></section>
 <section class="center end"><h2>Make time for yourself.</h2><button data-book class="cta">Book Your Experience <span aria-hidden="true">⟶</span></button></section>
 </main>
-<footer id="contact"><div><a class="brand" href="#home"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Time and Stone<small>Thai Spa</small></span></a></div>
+<footer id="contact" tabindex="-1"><div><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Time and Stone<small>Thai Spa</small></span></a></div>
 <div><h3>Contact</h3><div id="reach">Contact details coming soon</div></div>
 <div><h3>Opening hours</h3><div id="hours">To be announced</div></div>
 <div><h3>Location</h3><div id="address">Address coming soon</div></div>
@@ -61,6 +60,6 @@
 <div class="label">Time and Stone Thai Spa</div><h2 id="title">Plan your visit</h2>
 <form><label>Treatment<select id="treatment"></select></label><p id="description"></p><strong id="price"></strong>
 <label>Preferred date<input type="date" required></label><p id="notice"></p><button class="cta" type="submit">Save request</button><output aria-live="polite"></output></form>
-<div id="gift" hidden><p>Gift cards are not yet available online.</p><button class="link">Explore treatments →</button></div>
+
 </dialog>
 </body></html>

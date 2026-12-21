@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thai Massage, Aromatherapy &amp; Spa Services | Time and Stone Thai Spa</title>
+<meta name="description" content="Compare traditional Thai massage, aromatherapy, warm herbal compresses and signature rituals. Choose a treatment and plan your visit to Time and Stone.">
+<link rel="preload" href="cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script defer src="spa.js"></script>
+</head>
+<body id="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lotus" viewBox="0 0 70 58">
+<g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<path d="M35 45Q13 29 35 3Q57 29 35 45ZM35 45Q11 43 11 13Q35 21 35 45ZM35 45Q59 43 59 13Q35 21 35 45Z"/>
+<path d="M35 45Q13 52 2 28Q21 27 35 45Q49 27 68 28Q57 52 35 45ZM18 53Q35 49 52 53"/>
+</g></symbol></defs></svg>
+<header>
+<a class="brand" href="index.html"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Time and Stone<small>Thai Spa</small></span></a>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a aria-current="page" href="services.html">Services</a><a href="about.html">About Us</a><a href="gift-cards.html">Gift Cards</a><a href="#contact">Contact</a></nav>
+<button class="cta book" data-book>Book Now</button>
+<button id="toggle" aria-controls="navigation" aria-label="Toggle menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section id="services" class="pad center inner"><div class="label">Services</div><h1>Massage &amp; spa treatments</h1><p>Begin with the way you like to unwind. Explore assisted stretches, the glide of botanical oils or the warmth of a herbal compress.</p><div class="cards">
+<article id="thai"><img src="thai.jpg" alt="Gentle palm pressure through soft cotton" loading="lazy"><h3>Traditional Thai Massage</h3><p>Rhythmic pressure and assisted stretches, performed in comfortable clothing without oil.</p><p>Choose this if you enjoy movement. Your therapist guides each stretch while you remain relaxed on the mat.</p><button class="link" data-book="0">Details &amp; pricing →</button></article>
+<article id="aromatherapy"><img src="oil.jpg" alt="Botanical massage oil poured into a palm" loading="lazy"><h3>Aromatherapy Massage</h3><p>Long, flowing strokes with fragrant botanical oils for a quiet, unhurried experience.</p><p>Choose this if you prefer a flowing massage. Share your scent preferences and desired pressure before you begin.</p><button class="link" data-book="1">Details &amp; pricing →</button></article>
+<article id="compress"><img src="herbal.jpg" alt="Cotton herbal compresses with fresh lemongrass" loading="lazy"><h3>Thai Herbal Compress</h3><p>Warm bundles of aromatic herbs gently pressed along the body between massage strokes.</p><p>Choose this if you enjoy gentle warmth. Let your therapist know how the temperature feels as the compress moves.</p><button class="link" data-book="2">Details &amp; pricing →</button></article>
+</div>
+</section>
+<section class="split pad">
+<img src="room.jpg" alt="Warm wood and white linen in a garden-facing treatment room" loading="lazy">
+<div><div class="label">Signature experiences</div><h2>Our Thai rituals</h2>
+<details open><summary>Stone &amp; Stillness</summary><p>Warm stones rest briefly against the body before slow oil massage traces the contours of the back and shoulders.</p><button class="link" data-book="3">Explore this ritual →</button></details>
+<details><summary>The Herbal Ritual</summary><p>Gentle Thai stretches lead into a warm herbal compress massage, finishing with quiet time to rest.</p><button class="link" data-book="4">Explore this ritual →</button></details>
+</div></section>
+<section class="center philosophy"><h2>Unsure where to start?</h2><p>Think about whether you prefer movement or stillness, oil or dry pressure. You can talk through your preferences with your therapist before your treatment.</p><a class="link more" href="about.html">Our approach →</a></section></main>
+<footer id="contact" tabindex="-1"><div><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Time and Stone<small>Thai Spa</small></span></a></div>
+<div><h3>Contact</h3><div id="reach">Contact details coming soon</div></div>
+<div><h3>Opening hours</h3><div id="hours">To be announced</div></div>
+<div><h3>Location</h3><div id="address">Address coming soon</div></div>
+<div class="bottom">© Time and Stone Thai Spa <a href="#home">Back to top ↑</a></div></footer>
+<dialog id="booking" aria-labelledby="title"><button class="close" aria-label="Close">×</button>
+<div class="label">Time and Stone Thai Spa</div><h2 id="title">Plan your visit</h2>
+<form><label>Treatment<select id="treatment"></select></label><p id="description"></p><strong id="price"></strong>
+<label>Preferred date<input type="date" required></label><p id="notice"></p><button class="cta" type="submit">Save request</button><output aria-live="polite"></output></form>
+
+</dialog>
+</body></html>

@@ -9,27 +9,42 @@ function toggle(open) {
 menu.onclick = () => toggle(!nav.classList.contains('open'));
 document.addEventListener('click', e => { if (!menu.contains(e.target)) toggle(false); });
 document.addEventListener('keydown', e => { if(e.key==='Escape' && nav.classList.contains('open')) {toggle(false);menu.focus();} });
-function highlight(){
-  let active = 'home';
-  for(const id of ['about','services','contact']) if($('#'+id).getBoundingClientRect().top < 130) active=id;
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)active='contact';
-  nav.querySelectorAll('a').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const choices = [
+  [
+    "Traditional Thai Massage",
+    "Rhythmic pressure and assisted stretches, performed in comfortable clothing without oil."
+  ],
+  [
+    "Aromatherapy Massage",
+    "Long, flowing strokes with fragrant botanical oils for a quiet, unhurried experience."
+  ],
+  [
+    "Thai Herbal Compress",
+    "Warm bundles of aromatic herbs gently pressed along the body between massage strokes."
+  ],
+  [
+    "Stone & Stillness",
+    "Warm stones rest briefly against the body before slow oil massage traces the contours of the back and shoulders."
+  ],
+  [
+    "The Herbal Ritual",
+    "Gentle Thai stretches lead into a warm herbal compress massage, finishing with quiet time to rest."
+  ]
+];
+choices.forEach(([name],i)=>select.add(new Option(name,i)));
+if(spa.giftUrl && $('#purchase')){
+  $('#availability').hidden=true;
+  $('#purchase').href=spa.giftUrl;
+  $('#purchase').textContent='Buy a gift card';
 }
-addEventListener('scroll',highlight,{passive:true});highlight();
-const choices = [...document.querySelectorAll('article,details')];
-choices.forEach((card,i)=>select.add(new Option(card.querySelector('h3,summary').textContent,i)));
 function refresh(){
-  $('#description').textContent=choices[select.value].querySelector('p').textContent;
+  $('#description').textContent=choices[select.value][1];
   $('#price').textContent=spa.prices[select.value] || 'Pricing coming soon';
   $('output').textContent='';
 }
 select.onchange=refresh;
 date.onchange=()=>{ $('output').textContent=''; };
-document.querySelectorAll('[data-book],[data-gift]').forEach(button=>button.onclick=()=>{
-  const gift=button.hasAttribute('data-gift');
-  if(gift && spa.giftUrl){ location.assign(spa.giftUrl);return; }
-  $('#title').textContent=gift?'Gift Cards':'Plan your visit';
-  form.hidden=gift; $('#gift').hidden=!gift;
+document.querySelectorAll('[data-book]').forEach(button=>button.onclick=()=>{
   select.value=button.dataset.book||'0';
   const now=new Date();
   date.min=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -38,7 +53,7 @@ document.querySelectorAll('[data-book],[data-gift]').forEach(button=>button.oncl
   refresh();modal.showModal();
 });
 $('.close').onclick=()=>modal.close();
-$('#gift button').onclick=()=>{modal.close();location.hash='services';};
+
 modal.onclick=e=>{
   const r=modal.getBoundingClientRect();if(e.target===modal && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close();};
 form.onsubmit=e=>{
@@ -55,7 +70,7 @@ if(spa.phone||spa.email)$('#reach').textContent='';
 for(const [name,url] of [[spa.email,'mailto:'+spa.email],[spa.phone,'tel:'+spa.phone],['Instagram',spa.instagram],['Facebook',spa.facebook]]){
   if(name && url){const a=document.createElement('a');a.href=url;a.textContent=name;$('#reach').append(a);}
 }
-for(const {quote,name} of spa.reviews){
+for(const {quote,name} of ($("#reviews") ? spa.reviews : [])){
   const block=document.createElement('blockquote');block.textContent='“'+quote+'” — '+name;
   $('#reviews div:last-child').append(block);$('#reviews').hidden=false;
 }

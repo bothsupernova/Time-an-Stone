@@ -75,7 +75,7 @@ dialog h2{font-size:42px}
 label,output,dialog strong{display:block;margin-top:18px;font-size:14px;font-weight:500}
 input,select{width:100%;display:block;min-height:46px;border:1px solid var(--sage);border-radius:3px;margin-top:6px;background:white;padding:9px}
 dialog p{font-size:15px;margin-top:14px}
-dialog .cta,#gift button{margin-top:20px}
+dialog .cta{margin-top:20px}
 @media(min-width:760px){
  :root{--bar:86px}
  header{gap:25px}
@@ -103,3 +103,16 @@ dialog .cta,#gift button{margin-top:20px}
 }
 @media(max-width:359px){header{gap:9px;padding:0 3%}.brand svg{width:26px}.book{padding:0 9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Inner pages */
+.inner h1{font-size:clamp(48px,5.6vw,96px);line-height:1.02}
+.inner .gift-photo{object-position:86% center}
+.more{margin-top:30px}
+a.link.more{display:inline-block}
+article p+p{margin-top:0}
+article[id]{scroll-margin-top:24px}
+footer:focus{outline:none}
+@media(max-width:759px){
+ .inner .gift-photo{aspect-ratio:1.4}
+ .inner:has(.gift-photo) div{grid-row:1}
+}
