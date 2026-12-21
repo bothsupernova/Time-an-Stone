@@ -4,3 +4,8 @@
   .gift{grid-template-columns:55fr 45fr}
   .gift img{max-height:550px}
 }
+
+.gift #availability{color:var(--olive)}
+@media(max-width:639px){
+  .gift .cta{width:100%}
+}

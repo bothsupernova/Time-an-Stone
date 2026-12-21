@@ -11,3 +11,8 @@
 @media(min-width:768px){
   .hero.short{height:450px}
 }
+
+@media(min-width:768px){
+  #heritage img{max-height:520px;object-position:50% 58%}
+  .gallery img{aspect-ratio:4/5}
+}

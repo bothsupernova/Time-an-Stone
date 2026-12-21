@@ -4,3 +4,7 @@
 @media(min-width:768px){
   .wide img{min-height:400px}
 }
+
+@media(max-width:639px){
+  .wide img{height:clamp(260px,78vw,365px);object-position:79% center}
+}
