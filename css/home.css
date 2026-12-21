@@ -1,14 +1,13 @@
 .actions{display:flex;align-items:center}
 .actions{margin-top:24px;gap:10px 24px;flex-wrap:wrap}
-.actions .link{color:var(--ink)}
 .cards{display:grid;gap:var(--gap);align-items:center}
 .cards img{aspect-ratio:4/5}
 .detail img{object-position:80% center}
 .cards{margin-block:36px;text-align:left;align-items:stretch}
 .cards article{display:flex;align-items:start;flex-direction:column}
 .cards h3{margin-top:22px}
-.cards p{margin:10px 0}
-.cards .link{margin-top:auto}
+.cards p{margin:10px 0 22px}
+.cards .secondary-button{margin-top:auto}
 #contact{border-bottom:1px solid var(--sage)}
 #booking{border-top:1px solid var(--sage);padding-top:24px}
 #contact iframe{width:100%;height:370px;border:0}
@@ -36,7 +35,6 @@
 @media(max-width:480px){
   .hero img{height:clamp(300px,92vw,400px);object-position:83% center}
   .actions{align-items:stretch;flex-direction:column}
-  .actions .link{align-self:center}
 }
 @media(min-width:1000px){
   .cards{max-width:1400px}

@@ -1,10 +1,7 @@
 .categories{display:flex;align-items:center}
-.categories a{display:flex;align-items:center;width:fit-content;min-height:44px}
-.categories a{white-space:nowrap}
-.categories a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .note{text-align:center}
 .note{margin-inline:auto;max-width:700px}
-.categories{flex-wrap:wrap;justify-content:center;gap:0 30px;padding:24px var(--edge) 0;color:var(--olive);font-weight:500}
+.categories{flex-wrap:wrap;justify-content:center;gap:14px;padding:24px var(--edge) 0;color:var(--olive);font-weight:500}
 .note{padding-inline:20px;font-size:15px;color:var(--olive)}
 .treatment{margin:0 var(--edge);padding-inline:0}
 .treatment+.treatment{border-top:1px solid var(--sage)}
@@ -18,11 +15,8 @@ dd{margin:0;font-weight:500}
   .treatment .cta{width:auto}
 }
 
-.categories a{padding-inline:8px;border-bottom:1px solid var(--sage)}
 .treatment:target h2{color:var(--olive)}
 @media(max-width:639px){
   .categories{flex-direction:column;align-items:stretch}
-  .categories a{width:100%;justify-content:space-between;min-height:50px}
-  .categories a::after{content:"↓"}
   .treatment dl{grid-template-columns:1fr;gap:4px}
 }

@@ -8,7 +8,7 @@ body{margin:0;color:var(--ink);background:var(--paper);font:400 16px/1.65 'DM Sa
 button,input,select{color:inherit;font:inherit}
 button,a{color:inherit;text-decoration:none;transition:color .25s,background-color .25s}
 button{background:none;border:none;cursor:pointer;padding:0}
-a:hover,button:hover,.link{color:var(--olive)}
+a:hover,button:hover{color:var(--olive)}
 :focus-visible{outline:2px solid var(--olive);outline-offset:4px}
 .brand{display:inline-flex;align-items:center;gap:8px;font:500 clamp(19px,5.4vw,29px)/1 var(--serif);white-space:nowrap;letter-spacing:-.035em}
 .brand img{object-fit:contain;width:clamp(32px,8vw,54px);height:48px;color:var(--olive)}
@@ -23,9 +23,9 @@ header{position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px
 #toggle i{display:block;margin:6px auto;background:currentColor;width:23px;height:1px}
 #navigation{display:none}
 #navigation.open{display:grid;position:absolute;top:100%;left:0;right:0;padding:12px var(--edge) 20px;background:var(--paper);max-height:calc(100dvh - var(--bar));overflow:auto;border-bottom:1px solid var(--sage)}
-#navigation a,footer a,.link{display:flex;align-items:center;width:fit-content;min-height:44px}
+#navigation a,footer a{display:flex;align-items:center;width:fit-content;min-height:44px}
 #navigation a{white-space:nowrap}
-#navigation a[aria-current],#navigation a:hover,.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+#navigation a[aria-current],#navigation a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .cta,footer .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--olive);color:white;min-height:52px;padding:12px 25px;border-radius:3px;font-weight:500;font-size:15px;text-align:center}
 .cta:hover{background:var(--ink);color:white}
 .bar .cta{margin-left:auto;padding:8px 13px;font-size:14px;min-height:44px;white-space:nowrap}
@@ -38,10 +38,19 @@ img{width:100%;object-fit:cover;display:block}
 .center{text-align:center}
 .center>p{margin-inline:auto;max-width:700px}
 .tint,footer{background:var(--ivory)}
-.link{gap:9px;font-weight:500;color:var(--olive)}
-.link:hover{color:var(--ink)}
-.center>.link{margin-inline:auto}
-p+.link{margin-top:17px}
+.cta.secondary-button{
+  background:transparent;
+  border:1px solid #53654D;
+  border-radius:4px;
+  color:var(--olive);
+  text-decoration:none;
+  transition:background-color .25s,color .25s;
+}
+.cta.secondary-button:hover,.cta.secondary-button:focus-visible{
+  background:var(--olive);
+  color:white;
+}
+[data-info] .secondary-button{display:flex;width:fit-content;max-width:100%;margin-top:12px}
 p+.cta,h2+.cta{margin-top:28px}
 .hero{position:relative;background:var(--ivory)}
 .hero>div{padding:40px var(--edge)}
@@ -55,10 +64,11 @@ p+.cta,h2+.cta{margin-top:28px}
 .banner>div{background:#fafaf6f5;padding:32px}
 .foot{align-items:start;gap:28px}
 .foot h2{font-size:26px;margin-bottom:14px}
-.foot a:not(.cta):hover,.base a:hover{text-decoration:underline}
+.foot a:not(.cta):hover{text-decoration:underline}
 .foot,.base{font-size:15px}
 .base{border-top:1px solid #53654d42;font-size:13px;gap:15px;padding-block:15px}
 .base a{white-space:nowrap}
+@media(max-width:480px){.base{flex-direction:column-reverse;align-items:flex-start}}
 
 @media(max-width:359px){
   .bar{padding-inline:10px}.brand{font-size:17px;gap:4px}.bar .cta{padding:8px}.base{flex-wrap:wrap}
