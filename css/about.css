@@ -1,0 +1,18 @@
+.gallery{display:grid;gap:var(--gap);align-items:center}
+.gallery img:last-child{object-position:80% center}
+.gallery{margin-block:36px;text-align:left;align-items:stretch}
+.gallery img{aspect-ratio:1}
+.gallery{margin-bottom:0}
+
+@media(min-width:640px){
+  .gallery{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(min-width:768px){
+  .hero.short{height:450px}
+}
+
+@media(min-width:768px){
+  #heritage img{max-height:520px;object-position:50% 58%}
+  .gallery img{aspect-ratio:4/5}
+}

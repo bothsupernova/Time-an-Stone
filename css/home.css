@@ -1,0 +1,44 @@
+.actions{display:flex;align-items:center}
+.actions{margin-top:24px;gap:10px 24px;flex-wrap:wrap}
+.actions .link{color:var(--ink)}
+.cards{display:grid;gap:var(--gap);align-items:center}
+.cards img{aspect-ratio:4/5}
+.detail img{object-position:80% center}
+.cards{margin-block:36px;text-align:left;align-items:stretch}
+.cards article{display:flex;align-items:start;flex-direction:column}
+.cards h3{margin-top:22px}
+.cards p{margin:10px 0}
+.cards .link{margin-top:auto}
+#contact{border-bottom:1px solid var(--sage)}
+#booking{border-top:1px solid var(--sage);padding-top:24px}
+#contact iframe{width:100%;height:370px;border:0}
+#contact:focus,#booking:focus{outline:none}
+
+@media(min-width:640px){
+  .cards{max-width:480px;margin-inline:auto}
+}
+
+@media(min-width:768px){
+  .actions{align-items:flex-start;flex-direction:column}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-block:46px}
+  .cards h3{font-size:clamp(26px,2.2vw,36px)}
+  #booking{border:0;border-left:1px solid var(--sage);padding:10px 0 10px var(--gap)}
+}
+
+@media(min-width:1200px){
+  .actions{flex-direction:row;align-items:center}
+}
+
+/* Keep both actions clear of the vase at intermediate screen widths. */
+@media(min-width:768px) and (max-width:1299px){
+  .hero .actions{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .hero img{height:clamp(300px,92vw,400px);object-position:83% center}
+  .actions{align-items:stretch;flex-direction:column}
+  .actions .link{align-self:center}
+}
+@media(min-width:1000px){
+  .cards{max-width:1400px}
+  .reverse img{max-height:510px}
+}
