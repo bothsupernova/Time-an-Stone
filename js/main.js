@@ -54,7 +54,7 @@ if(spa.giftUrl && $('#purchase')){
   $('#purchase').textContent='Purchase a Gift Card';
 }
 function addLink(parent,label,url){
-  const a=document.createElement('a');a.href=url;a.textContent=label;a.className='link';parent.append(a);
+  const a=document.createElement('a');a.href=url;a.textContent=label;a.className='cta secondary-button';parent.append(a);
 }
 for(const info of document.querySelectorAll('[data-info]')){
   if(spa.address||spa.hours)info.replaceChildren();
