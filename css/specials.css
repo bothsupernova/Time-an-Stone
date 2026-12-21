@@ -1,0 +1,6 @@
+.wide img{aspect-ratio:4/3}
+.wide img{height:clamp(280px,50vh,500px);object-position:76% 62%}
+
+@media(min-width:768px){
+  .wide img{min-height:400px}
+}

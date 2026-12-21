@@ -1,0 +1,6 @@
+.gift img{object-position:80% center}
+
+@media(min-width:768px){
+  .gift{grid-template-columns:55fr 45fr}
+  .gift img{max-height:550px}
+}

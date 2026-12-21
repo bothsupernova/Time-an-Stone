@@ -1,0 +1,119 @@
+@font-face{font-family:Cormorant Garamond;src:url(../assets/fonts/cormorant-garamond-500.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:DM Sans;src:url(../assets/fonts/dm-sans-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:DM Sans;src:url(../assets/fonts/dm-sans-500.woff2);font-weight:500;font-display:swap}
+:root{--paper:#FAFAF6;--ivory:#F0F2EB;--sage:#A5B19B;--olive:#53654D;--ink:#30382F;--serif:'Cormorant Garamond',Georgia,serif;--bar:72px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 16px/1.65 'DM Sans',sans-serif}
+button,input,select{color:inherit;font:inherit}
+button,a{color:inherit;text-decoration:none;transition:color .25s,background-color .25s}
+button{background:none;border:none;cursor:pointer;padding:0}
+a:hover,button:hover,.link{color:var(--olive)}
+:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.brand{display:inline-flex;align-items:center;gap:8px;font:500 clamp(19px,5.4vw,29px)/1 var(--serif);white-space:nowrap;letter-spacing:-.035em}
+.brand img{width:clamp(32px,8vw,54px);height:48px;color:var(--olive)}
+.brand small{display:block;text-align:center;font:500 9px/1 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.37em;margin:7px 0 0 .37em}
+:root{--edge:max(20px,(100vw - 1440px)/2);--space:56px;--gap:24px;--bar:70px}
+header{position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid #30382f18}
+.bar,.base{display:flex;align-items:center}
+.bar,.base{padding-inline:var(--edge);justify-content:space-between}
+.bar{height:var(--bar);gap:6px}
+.brand{color:var(--ink)}
+#toggle{width:44px;height:44px;margin-right:-10px}
+#toggle i{display:block;margin:6px auto;background:currentColor;width:23px;height:1px}
+#navigation{display:none}
+#navigation.open{display:grid;position:absolute;top:100%;left:0;right:0;padding:12px var(--edge) 20px;background:var(--paper);max-height:calc(100dvh - var(--bar));overflow:auto;border-bottom:1px solid var(--sage)}
+#navigation a,footer a,.link{display:flex;align-items:center;width:fit-content;min-height:44px}
+#navigation a{white-space:nowrap}
+#navigation a[aria-current],#navigation a:hover,.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.cta,footer .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--olive);color:white;min-height:52px;padding:12px 25px;border-radius:3px;font-weight:500;font-size:15px;text-align:center}
+.cta:hover{background:var(--ink);color:white}
+.bar .cta{margin-left:auto;padding:8px 13px;font-size:14px;min-height:44px;white-space:nowrap}
+h1,h2,h3{font:500 34px/1.08 var(--serif);letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:40px}
+h3{font-size:29px}
+p{margin:18px 0 0;max-width:60ch}
+img{width:100%;object-fit:cover;display:block}
+.center,.pair,.foot,.banner{padding:var(--space) var(--edge)}
+.center{text-align:center}
+.center>p{margin-inline:auto;max-width:700px}
+.tint,footer{background:var(--ivory)}
+.link{gap:9px;font-weight:500;color:var(--olive)}
+.link:hover{color:var(--ink)}
+.center>.link{margin-inline:auto}
+p+.link{margin-top:17px}
+p+.cta,h2+.cta{margin-top:28px}
+.hero{position:relative;background:var(--ivory)}
+.hero>div{padding:40px var(--edge)}
+.hero img{height:clamp(260px,77vw,430px);object-position:87% 62%}
+.hero p{max-width:32ch;font-size:18px}
+.pair,.foot{display:grid;gap:var(--gap);align-items:center}
+.pair img{aspect-ratio:4/3}
+.portrait img{aspect-ratio:4/5}
+.reverse img{grid-row:1}
+.banner{background:var(--ivory) url(../assets/images/shared/stillness.jpg) center/cover;min-height:350px;display:flex;align-items:center}
+.banner>div{background:#fafaf6f5;padding:32px}
+.foot{align-items:start;gap:28px}
+.foot h2{font-size:26px;margin-bottom:14px}
+.foot a:not(.cta):hover,.base a:hover{text-decoration:underline}
+.foot,.base{font-size:15px}
+.base{border-top:1px solid #53654d42;font-size:13px;gap:15px;padding-block:15px}
+.base a{white-space:nowrap}
+
+@media(max-width:359px){
+  .bar{padding-inline:10px}.brand{font-size:17px;gap:4px}.bar .cta{padding:8px}.base{flex-wrap:wrap}
+}
+
+@media(min-width:640px){
+  :root{--edge:40px;--gap:32px}
+  .foot{grid-template-columns:1fr 1fr}
+  .portrait img{max-width:480px;margin-inline:auto}
+}
+
+@media(min-width:768px){
+  :root{--bar:90px;--space:clamp(80px,7vw,120px)}
+  h1{font-size:clamp(48px,4.65vw,64px)}
+  h2{font-size:clamp(36px,3.4vw,48px)}
+  .hero{height:clamp(510px,73svh,min(800px,62vw));display:flex;align-items:center}
+  .hero img{position:absolute;inset:0;height:100%;object-position:35% 60%}
+  .hero>div{position:relative;padding:0;margin-left:var(--edge);width:40%}
+  .hero p{max-width:26ch}
+  .pair{grid-template-columns:45fr 55fr}
+  .portrait img{max-height:550px}
+  .reverse{grid-template-columns:42fr 58fr}
+  .reverse img{grid-area:1/2}
+  .compact{padding-block:68px}
+  .banner{min-height:400px;padding-block:60px}
+  .banner>div{padding:44px}
+  .bar .cta{padding-inline:24px;font-size:15px}
+}
+
+@media(min-width:1000px){
+  :root{--edge:max(clamp(64px,5.5vw,80px),(100% - 1440px)/2);--gap:clamp(32px,3vw,48px);--bar:94px}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;gap:15px}
+  #navigation,#navigation.open{display:flex;gap:clamp(16px,2vw,38px);font-size:15px;position:static;padding:0;border:0}
+  #toggle{display:none}
+  .brand{font-size:clamp(23px,2vw,30px)}
+  .brand img{width:46px}
+  .foot{grid-template-columns:1.3fr .8fr 1fr 1fr}
+  .hero img{object-position:left center}
+  .hero>div{margin-left:calc(var(--edge) + 2vw)}
+  .hero p{max-width:31ch}
+  .hero h1{font-size:64px}
+  .portrait{grid-template-columns:47fr 53fr}
+  .portrait img{max-width:440px}
+}
+
+@media(min-width:1200px){
+  .hero>div{width:440px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{transition:none!important}
+}
+.hero p{text-wrap:balance}
+[data-info]{overflow-wrap:anywhere}
+
+@media(max-width:640px){
+  .banner{background-image:url(../assets/images/shared/stillness-small.jpg);background-position:70% center}
+}
