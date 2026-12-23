@@ -1,0 +1,106 @@
+.package-hero,
+.package {
+  display: grid;
+  align-items: center;
+}
+.package-hero > div {
+  padding: var(--space) var(--edge);
+}
+.package-hero h1 {
+  max-width: 13ch;
+}
+.package-hero p {
+  max-width: 36ch;
+  font-size: 18px;
+}
+.package-hero img,
+.package img {
+  aspect-ratio: 4 / 3;
+  object-position: center;
+}
+.journey,
+.package-close,
+.collection-intro {
+  text-align: center;
+  padding: var(--space) var(--edge);
+}
+.journey p,
+.collection-intro p {
+  max-width: 720px;
+  margin-inline: auto;
+}
+#packages {
+  margin-inline: var(--edge);
+  border-top: 1px solid var(--divider);
+}
+.collection-intro {
+  padding: 48px 0 36px;
+}
+.collection-intro p {
+  font-size: 15px;
+  max-width: 54ch;
+}
+.package {
+  gap: 28px;
+  padding-block: 36px;
+}
+.package:first-of-type { padding-top: 0 }
+.package + .package { border-top: 1px solid var(--divider) }
+.package:last-child { padding-bottom: var(--space) }
+.package h3 { font-size: clamp(32px, 3.2vw, 48px) }
+.package dl { margin: 26px 0 }
+.package dl div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  border-top: 1px solid var(--divider);
+  padding-block: 12px;
+}
+.package dt { font-weight: 500 }
+.package dd { margin: 0 }
+.package .cta { width: 100% }
+.package-close {
+  color: var(--alabaster-sand);
+  background: var(--botanical-green);
+}
+.package-close .cta {
+  border-color: var(--alabaster-sand);
+  outline-color: var(--alabaster-sand);
+}
+@media (max-width: 767px) {
+  .package-hero img { grid-row: 1 }
+  .package-hero .cta { width: 100% }
+}
+@media (min-width: 768px) {
+  .package-hero {
+    grid-template-columns: 42% 58%;
+    min-height: clamp(600px, 72svh, 700px);
+    align-items: stretch;
+  }
+  .package-hero > div {
+    align-self: center;
+    padding: 56px 4vw 56px var(--edge);
+  }
+  .package-hero img {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    contain: size;
+  }
+  .journey,.package-close { padding-block: 100px }
+  .journey p { font-size: 18px }
+  .collection-intro { padding-block: 72px 56px }
+  .package {
+    grid-template-columns: 56fr 44fr;
+    gap: clamp(32px, 5vw, 88px);
+    padding-block: 48px;
+  }
+  .package:nth-of-type(even) { grid-template-columns: 44fr 56fr }
+  .package:nth-of-type(even) img { grid-area: 1 / 2 }
+  .package img { max-height: 550px }
+  .package > div { max-width: 500px; width: 100%; justify-self: center }
+}
+@media (min-width: 1800px) {
+  .package-hero > div { padding-left: max(80px, calc(42vw - 600px)) }
+}
