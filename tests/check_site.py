@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'http://127.0.0.1:8000/'
-pages = ['index.html','services.html','specials.html','about.html','gift-cards.html']
+pages = ['index.html','services.html','specials.html','about.html','spa-packages.html']
 targets = pages + ['index.html#contact']
 seen = set()
 
@@ -64,3 +64,10 @@ for path in ROOT.glob('assets/**/*'):
     if path.suffix in {'.svg','.jpg','.woff2'}:
         assert str(path.relative_to(ROOT)) in seen, path
 print(len(seen),'HTTP resources verified;',sum(len(d.links) for d in docs.values()),'links checked')
+
+for name, doc in docs.items():
+    assert doc.links.count('spa-packages.html') == 2, name
+packages = docs['spa-packages.html']
+assert packages.links.count('index.html#booking') == 6
+assert '#packages' in packages.links
+assert len([path for path in packages.assets if path.startswith('assets/images/spa-packages/')]) == 4
