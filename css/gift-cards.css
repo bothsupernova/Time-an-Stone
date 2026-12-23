@@ -5,7 +5,7 @@
   .gift img{max-height:550px}
 }
 
-.gift #availability{color:var(--olive)}
+.gift #availability{color:var(--botanical-green)}
 @media(max-width:639px){
   .gift .cta{width:100%}
 }
