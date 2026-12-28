@@ -1,7 +1,7 @@
 // Only enter approved business details. Treatment keys correspond to Services anchors.
 const spa = {
-  bookingUrl:'', packageUrls:{}, address:'', hours:'', phone:'', email:'',
-  mapEmbed:'', directions:'', instagram:'', facebook:'',
+  bookingUrl:'', packageUrls:{}, hours:'', phone:'', email:'',
+  instagram:'', facebook:'',
   treatments:{} // Each entry accepts a bookingUrl and rates as [duration, price] pairs.
 };
 const $ = selector => document.querySelector(selector);
@@ -56,13 +56,11 @@ function addLink(parent,label,url){
   const a=document.createElement('a');a.href=url;a.textContent=label;a.className='cta secondary-button';parent.append(a);
 }
 for(const info of document.querySelectorAll('[data-info]')){
-  if(spa.address||spa.hours)info.replaceChildren();
-  for(const value of [spa.address,spa.hours])if(value){
-    const p=document.createElement('p');p.textContent=value;info.append(p);
+  if(spa.hours){
+    const p=document.createElement('p');p.textContent=spa.hours;info.append(p);
   }
   if(spa.phone)addLink(info,'Call Us · '+spa.phone,'tel:'+spa.phone.replace(/[^+0-9]/g,''));
   if(spa.email)addLink(info,spa.email,'mailto:'+spa.email);
-  if(spa.address && spa.directions)addLink(info,'Get Directions',spa.directions);
   if(spa.instagram)addLink(info,'Instagram',spa.instagram);
   if(spa.facebook)addLink(info,'Facebook',spa.facebook);
 }
@@ -70,11 +68,5 @@ if($('#booking')){
   if(spa.bookingUrl){
     $('#booking-note').textContent='Choose your preferred time in our booking calendar.';
     addLink($('#booking'),'Book Now',spa.bookingUrl);
-  }
-  if(spa.address && spa.mapEmbed){
-    const map=document.createElement('iframe');
-    map.title='Time and Stone Thai Spa location';map.loading='lazy';map.src=spa.mapEmbed;
-    $('#contact').firstElementChild.append($('#booking'));
-    $('#contact').append(map);
   }
 }
