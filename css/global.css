@@ -132,3 +132,6 @@ p+.cta,h2+.cta{margin-top:28px}
 @media(max-width:640px){
   .banner{background-image:url(../assets/images/shared/stillness-small.jpg);background-position:70% center}
 }
+
+[data-info] address{font-style:normal}
+@media(min-width:1000px) and (max-width:1100px){.bar{gap:10px}.bar .brand{font-size:21px}#navigation{gap:16px}}

@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'http://127.0.0.1:8000/'
 pages = ['index.html','services.html','specials.html','about.html','spa-packages.html']
 targets = pages + ['index.html#contact']
+directions = 'https://www.google.com/maps/dir/?api=1&destination=501+Fifth+Avenue%2C+New+York%2C+NY+10017'
+embed = 'https://www.google.com/maps?q=501+Fifth+Avenue%2C+New+York%2C+NY+10017&z=17&output=embed'
 seen = set()
 
 def fetch(path):
@@ -29,6 +31,9 @@ class Page(HTMLParser):
         if 'id' in a:
             assert a['id'] not in self.ids
             self.ids.add(a['id'])
+        if tag == 'iframe':
+            assert a['src'] == embed and a['title']
+            return
         if tag == 'nav':
             self.main_nav = a.get('id') == 'navigation'
         if tag == 'a':
@@ -50,6 +55,8 @@ docs = {name:Page(fetch(name)) for name in pages}
 for name, doc in docs.items():
     assert doc.nav == targets, name
     for link in doc.links:
+        if link == directions:
+            continue
         path, anchor = urldefrag(link)
         assert (path or name) in docs, link
         assert not anchor or anchor in docs[path or name].ids, link
@@ -71,3 +78,10 @@ packages = docs['spa-packages.html']
 assert packages.links.count('index.html#booking') == 6
 assert '#packages' in packages.links
 assert len([path for path in packages.assets if path.startswith('assets/images/spa-packages/')]) == 4
+
+assert directions in docs['index.html'].links
+for page in pages:
+    source = (ROOT / page).read_text()
+    assert 'Thyme and Stone' in source
+    assert '501 Fifth Avenue, 20th Floor<br>Suites 2001 &amp; 2007<br>New York, NY 10017' in source
+    assert source.count('<iframe') == int(page == 'index.html')
