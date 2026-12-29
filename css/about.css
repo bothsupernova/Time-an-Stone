@@ -16,3 +16,6 @@
   #heritage img{max-height:520px;object-position:50% 58%}
   .gallery img{aspect-ratio:4/5}
 }
+
+.compact address{margin-top:18px;font-style:normal}
+.visit-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}

@@ -135,3 +135,5 @@ p+.cta,h2+.cta{margin-top:28px}
 
 [data-info] address{font-style:normal}
 @media(min-width:1000px) and (max-width:1100px){.bar{gap:10px}.bar .brand{font-size:21px}#navigation{gap:16px}}
+
+.location-map{display:block;width:100%;height:clamp(320px,32vw,500px);border:0}
