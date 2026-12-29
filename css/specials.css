@@ -1,10 +1,77 @@
-.wide img{aspect-ratio:4/3}
-.wide img{height:clamp(280px,50vh,500px);object-position:76% 62%}
-
-@media(min-width:768px){
-  .wide img{min-height:400px}
+main{
+  --gold:#B59A60;
+  --champagne:#E5D3AD;
+  --sage:#D5DFCF;
+  --gutter:clamp(16px,2vw,36px);
 }
-
-@media(max-width:639px){
-  .wide img{height:clamp(260px,78vw,365px);object-position:79% center}
+.moments{
+  display:grid;
+  align-items:center;
+  min-height:clamp(330px,52vw,440px);
+  padding:40px 7vw;
+  color:var(--alabaster-sand);
+  background:linear-gradient(90deg,rgba(5,18,7,.65),transparent 84%),
+    url(../assets/images/specials/orchids.jpg) 41% center/cover;
+}
+.moments h1{font-size:clamp(44px,10vw,52px);line-height:.94;color:#faecd2}
+.moments p{font-size:clamp(16px,1.7vw,23px);line-height:1.35;max-width:16ch}
+.season{padding:clamp(36px,4vw,64px) var(--gutter) var(--gutter)}
+.season>h2{text-align:center;font-size:clamp(34px,4.6vw,54px)}
+.season>h2::after,.copy h3::after{
+  content:"";display:block;width:68px;height:2px;background:var(--gold);margin-top:20px;
+}
+.season>h2::after{width:146px;margin:26px auto clamp(30px,3vw,46px)}
+.feature,.treatments article{display:grid;background:var(--alabaster-sand)}
+.photo{position:relative;overflow:hidden;aspect-ratio:4/3}
+.photo img{position:absolute;height:100%;transition:transform .7s ease}
+.copy{padding:28px;align-self:center}
+.copy h3{font-size:clamp(35px,3.2vw,46px);line-height:1.02}
+.copy p{line-height:1.5;margin-top:16px;text-wrap:pretty}
+.feature{
+  background:var(--botanical-green);
+  color:var(--alabaster-sand);
+}
+.feature .copy{
+  position:relative;isolation:isolate;align-self:stretch;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:46px clamp(32px,5vw,84px);
+  outline:1px solid var(--gold);outline-offset:clamp(-22px,-1.6vw,-12px);
+}
+.feature .copy::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.23;
+  background:url(../assets/images/specials/orchids.jpg) 32% top/auto 205%;
+  transform:rotate(180deg);mix-blend-mode:luminosity;
+}
+.feature h3{font-size:clamp(38px,4vw,48px);color:#faecd2}
+.feature p{font-size:clamp(16px,1.35vw,18px);max-width:36ch}
+.feature .cta{background:var(--champagne);color:var(--botanical-green);width:100%;max-width:340px}
+.feature .cta:is(:hover,:focus-visible){background:var(--alabaster-sand);outline-color:var(--champagne)}
+.treatments{background:var(--sage);padding:clamp(24px,3vw,52px) var(--gutter);display:grid;gap:var(--gutter)}
+.treatments .cta{margin-top:22px;padding-inline:18px}
+@media(min-width:640px){
+  .moments{background-position:37% center;background-image:linear-gradient(90deg,#07180955,transparent 70%),url(../assets/images/specials/orchids.jpg)}
+  .moments h1{font-size:clamp(64px,7.7vw,88px)}
+  .moments p{max-width:none}
+  .treatments article{grid-template-columns:46% 54%}
+  .treatments .photo{aspect-ratio:auto}
+}
+@media(min-width:768px){
+  .moments{min-height:clamp(480px,38vw,520px)}
+  .feature{grid-template-columns:58% 42%;min-height:clamp(460px,39vw,520px)}
+  .feature .photo{aspect-ratio:auto}
+  .feature .copy{padding-inline:clamp(32px,4vw,74px)}
+  .feature .cta{padding-inline:10px}
+  .season>h2{font-size:clamp(46px,4.6vw,54px)}
+}
+@media(min-width:1060px){
+  .treatments{grid-template-columns:1fr 1fr;padding-inline:3vw}
+  .treatments .copy{padding:clamp(20px,2vw,36px)}
+  .treatments article{min-height:340px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .moments div,.season{animation:arrive .65s ease-out}
+  @keyframes arrive{from{opacity:0;transform:translateY(9px)}}
+  @media(hover:hover){
+    .feature:hover img,.treatments article:hover img{transform:scale(1.035)}
+  }
 }
