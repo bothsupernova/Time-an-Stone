@@ -84,9 +84,11 @@ assert packages.links.count('index.html#booking') == 6
 assert '#packages' in packages.links
 assert len([path for path in packages.assets if path.startswith('assets/images/spa-packages/')]) == 4
 
-assert directions in docs['index.html'].links
+map_pages = {'index.html', 'about.html'}
+for page in map_pages:
+    assert directions in docs[page].links
 for page in pages:
     source = (ROOT / page).read_text()
     assert 'Thyme and Stone' in source
     assert '501 Fifth Avenue, 20th Floor<br>Suites 2001 &amp; 2007<br>New York, NY 10017' in source
-    assert source.count('<iframe') == int(page == 'index.html')
+    assert source.count('<iframe') == int(page in map_pages)
