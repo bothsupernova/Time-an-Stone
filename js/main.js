@@ -1,6 +1,6 @@
 // Only enter approved business details. Treatment keys correspond to Services anchors.
 const spa = {
-  bookingUrl:'', giftUrl:'', address:'', hours:'', phone:'', email:'',
+  bookingUrl:'', packageUrls:{}, address:'', hours:'', phone:'', email:'',
   mapEmbed:'', directions:'', instagram:'', facebook:'',
   treatments:{} // Each entry accepts a bookingUrl and rates as [duration, price] pairs.
 };
@@ -48,10 +48,9 @@ for(const dl of document.querySelectorAll('[data-rate]')){
     dt.textContent=duration;dd.textContent=price;dl.append(dt,dd);
   }
 }
-if(spa.giftUrl && $('#purchase')){
-  $('#availability').hidden=true;
-  $('#purchase').href=spa.giftUrl;
-  $('#purchase').textContent='Purchase a Gift Card';
+for(const link of document.querySelectorAll('[data-package]')){
+  const url=spa.packageUrls[link.dataset.package];
+  if(url)link.href=url;
 }
 function addLink(parent,label,url){
   const a=document.createElement('a');a.href=url;a.textContent=label;a.className='cta secondary-button';parent.append(a);
