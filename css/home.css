@@ -11,7 +11,7 @@
 #contact{border-bottom:1px solid var(--divider)}
 #booking{border-top:1px solid var(--divider);padding-top:24px}
 #contact address{margin-top:18px}
-.location-map{display:block;width:100%;height:clamp(300px,34vw,460px);border:0}
+.location-map{display:block;width:100%;height:clamp(320px,32vw,500px);border:0}
 #contact:focus,#booking:focus{outline:none}
 
 @media(min-width:640px){

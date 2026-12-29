@@ -1,5 +1,6 @@
 """Run with python3 tests/check_site.py while serving the repo on 127.0.0.1:8000."""
 import re
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urldefrag
@@ -10,11 +11,14 @@ BASE = 'http://127.0.0.1:8000/'
 pages = ['index.html','services.html','specials.html','about.html','spa-packages.html']
 targets = pages + ['index.html#contact']
 directions = 'https://www.google.com/maps/dir/?api=1&destination=501+Fifth+Avenue%2C+New+York%2C+NY+10017'
-embed = 'https://www.google.com/maps?q=501+Fifth+Avenue%2C+New+York%2C+NY+10017&z=17&output=embed'
+embed = 'https://www.google.com/maps?q=501+Fifth+Avenue%2C+New+York%2C+NY+10017&z=14&output=embed'
 seen = set()
 
 def fetch(path):
     data = urlopen(BASE + path, timeout=5).read()
+    path, _, version = path.partition('?v=')
+    if version:
+        assert sha256(data).hexdigest()[:10] == version, path
     assert data == (ROOT / path).read_bytes(), path
     seen.add(path)
     return data.decode() if path.endswith(('.html','.css')) else None
@@ -32,6 +36,7 @@ class Page(HTMLParser):
             assert a['id'] not in self.ids
             self.ids.add(a['id'])
         if tag == 'iframe':
+            assert 'width:100%' in a['style'] and int(a['height']) >= 320
             assert a['src'] == embed and a['title']
             return
         if tag == 'nav':
@@ -64,7 +69,7 @@ for name, doc in docs.items():
         if asset in seen:
             continue
         content = fetch(asset)
-        if asset.endswith('.css'):
+        if asset.split('?')[0].endswith('.css'):
             for item in re.findall(r'url\((.*?)\)', content):
                 fetch(urljoin(BASE+asset,item.strip("'\u0022"))[len(BASE):])
 for path in ROOT.glob('assets/**/*'):
