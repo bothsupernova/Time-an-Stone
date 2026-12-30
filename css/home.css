@@ -8,7 +8,29 @@
 .cards h3{margin-top:22px}
 .cards p{margin:10px 0 22px}
 .cards .secondary-button{margin-top:auto}
-#contact{border-bottom:1px solid var(--divider)}
+#contact{
+  --watercolor:url(../assets/images/home/thyme-watercolor.jpg);
+  background:#f5eee4 var(--watercolor) center / 100% 119% no-repeat;
+  border-bottom:1px solid var(--divider);
+  padding-block:clamp(76px,7vw,140px);
+}
+@media(min-width:768px){
+  #contact{padding-inline:5.5%;gap:3vw;grid-template-columns:44fr 56fr}
+}
+@media(max-width:999px){
+  #contact{
+    background-size:cover;
+    background-position:right bottom;
+    background-image:linear-gradient(110deg,#f5eee4ed 15%,#f5eee4bd 68%,transparent 93%),var(--watercolor);
+  }
+}
+@media(max-width:767px){
+  #contact{
+    padding-block:48px 104px;
+    background-size:100% 100%,auto 300px;
+    background-image:linear-gradient(to top,transparent 68px,#f5eee4 290px),var(--watercolor);
+  }
+}
 #booking{border-top:1px solid var(--divider);padding-top:24px}
 #contact address{margin-top:18px}
 #contact:focus,#booking:focus{outline:none}
@@ -21,7 +43,7 @@
   .actions{align-items:flex-start;flex-direction:column}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-block:46px}
   .cards h3{font-size:clamp(26px,2.2vw,36px)}
-  #booking{border:0;border-left:1px solid var(--divider);padding:10px 0 10px var(--gap)}
+  #booking{border:0;border-left:1px solid var(--divider);padding:10px 3vw}
 }
 
 @media(min-width:1200px){
