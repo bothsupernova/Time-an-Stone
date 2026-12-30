@@ -15,15 +15,20 @@ button,a{color:inherit;text-decoration:none;transition:color .25s,background-col
 button{background:none;border:none;cursor:pointer;padding:0}
 a:hover,button:hover{color:var(--green-hover)}
 :focus-visible{outline:2px solid var(--botanical-green);outline-offset:4px}
-.brand{display:inline-flex;align-items:center;gap:8px;font:500 clamp(19px,5.4vw,29px)/1 var(--serif);white-space:nowrap;letter-spacing:-.035em}
-.brand img{object-fit:contain;width:clamp(32px,8vw,54px);height:48px;color:var(--botanical-green)}
-.brand small{display:block;text-align:center;font:500 9px/1 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.37em;margin:7px 0 0 .37em}
+/* Frame the supplied square artwork without redrawing the mark or lettering. */
+.brand{display:flex;align-items:center;width:clamp(148px,48vw,230px);gap:4%;mix-blend-mode:multiply}
+.brand span{position:relative;overflow:hidden}
+.brand img{position:absolute;height:auto;max-width:none;filter:contrast(1.28)}
+.brand-mark{width:21%;aspect-ratio:506/572}
+.brand-mark img{width:247.83%;left:-63.64%;top:-37.76%}
+.brand-name{width:75%;aspect-ratio:918/210}
+.brand-name img{width:136.6%;left:-17.86%;top:-383.33%}
 :root{--edge:max(20px,(100vw - 1440px)/2);--space:56px;--gap:24px;--bar:70px}
 header{position:sticky;top:0;background:var(--alabaster-sand);z-index:5;border-bottom:1px solid var(--divider)}
 .bar,.base{display:flex;align-items:center}
 .bar,.base{padding-inline:var(--edge);justify-content:space-between}
 .bar{height:var(--bar);gap:6px}
-.brand{color:var(--botanical-green)}
+
 #toggle{width:44px;height:44px;margin-right:-10px}
 #toggle i{display:block;margin:6px auto;background:currentColor;width:23px;height:1px}
 #navigation{display:none}
@@ -42,7 +47,21 @@ img{width:100%;object-fit:cover;display:block}
 .center,.pair,.banner{padding:var(--space) var(--edge)}
 .center{text-align:center}
 .center>p{margin-inline:auto;max-width:700px}
-.tint,footer{background:var(--alabaster-sand)}
+.tint{background:var(--alabaster-sand)}
+footer{background:var(--botanical-green);color:var(--alabaster-sand)}
+.foot .brand{
+  display:block;position:relative;overflow:hidden;width:min(100%,170px);
+  aspect-ratio:850/736;mix-blend-mode:screen;
+}
+.foot .brand img{width:147.53%;left:-22.82%;top:-31.66%;filter:contrast(1.95)}
+footer a:hover{color:white}
+footer :focus-visible{outline-color:var(--alabaster-sand)}
+footer .cta{background:var(--alabaster-sand);color:var(--botanical-green)}
+footer .cta.secondary-button{background:transparent;border-color:currentColor;color:inherit}
+footer .cta:hover,footer .cta.secondary-button:is(:hover,:focus-visible){background:white;color:var(--botanical-green)}
+@media(max-width:999px){
+  .foot .brand{margin-inline:auto;width:142px}
+}
 .cta.secondary-button{
   background:var(--alabaster-sand);
   border:1px solid var(--botanical-green);
@@ -86,12 +105,12 @@ p+.cta,h2+.cta{margin-top:28px}
 .foot nav a,.foot [data-info] a{display:block;width:fit-content}
 .foot .cta{margin-top:0;width:100%;padding-inline:12px}
 .foot a:not(.cta):hover{text-decoration:underline}
-.base{border-top:1px solid var(--divider);font-size:13px;gap:15px;padding-block:15px}
+.base{border-top:1px solid #f0ece159;font-size:13px;gap:15px;padding-block:15px}
 .base a{white-space:nowrap}
 @media(max-width:480px){.base{flex-direction:column-reverse;align-items:flex-start}}
 
 @media(max-width:359px){
-  .bar{padding-inline:10px}.brand{font-size:17px;gap:4px}.bar .cta{padding:8px}.base{flex-wrap:wrap}
+  .bar{padding-inline:10px}.bar .cta{padding:8px}.base{flex-wrap:wrap}
 }
 
 @media(min-width:640px){
@@ -122,14 +141,11 @@ p+.cta,h2+.cta{margin-top:28px}
   .bar{display:grid;grid-template-columns:1fr auto 1fr;gap:15px}
   #navigation,#navigation.open{display:flex;gap:clamp(16px,2vw,38px);font-size:15px;position:static;padding:0;border:0}
   #toggle{display:none}
-  .brand{font-size:clamp(23px,2vw,30px)}
-  .brand img{width:46px}
+  .bar .brand{width:min(19vw,252px)}
   .foot{grid-template-columns:26% 30% 26% 18%;gap:0;padding-block:60px}
   .foot>div:first-child,.foot-explore{grid-column:auto}
   .foot>div:not(:last-child){padding-right:16px}
   .foot nav{grid-template-columns:40% 1fr;column-gap:10px}
-  .foot .brand{font-size:clamp(19px,1.95vw,30px)}
-  .foot .brand img{width:clamp(36px,3.6vw,46px)}
   .hero img{object-position:left center}
   .hero>div{margin-left:calc(var(--edge) + 2vw)}
   .hero p{max-width:31ch}
@@ -153,6 +169,6 @@ p+.cta,h2+.cta{margin-top:28px}
 }
 
 [data-info] address{font-style:normal}
-@media(min-width:1000px) and (max-width:1100px){.bar{gap:10px}.bar .brand{font-size:21px}#navigation{gap:16px}}
+@media(min-width:1000px) and (max-width:1100px){.bar{gap:10px}#navigation{gap:16px}}
 
 .location-map{display:block;width:100%;height:clamp(320px,32vw,500px);border:0}
